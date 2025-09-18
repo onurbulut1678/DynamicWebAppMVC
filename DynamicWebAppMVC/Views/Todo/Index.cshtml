@@ -1,0 +1,47 @@
+﻿@model IEnumerable<DynamicWebAppMVC.Models.TodoItem>
+@{
+    ViewData["Title"] = "To-Do List";
+}
+
+<h2>Merhaba @ViewBag.Username 👋</h2>
+<p>
+    <a asp-controller="Account" asp-action="Logout">Çıkış Yap</a>
+</p>
+
+<h3>Yeni Görev Ekle</h3>
+<form asp-action="Add" method="post">
+    <input type="text" name="title" placeholder="Görev başlığı..." style="width:300px" />
+    <button type="submit">Ekle</button>
+</form>
+
+@if (TempData["TodoError"] != null)
+{
+    <p style="color:red">@TempData["TodoError"]</p>
+}
+
+<h3 style="margin-top:20px;">Görevlerim</h3>
+
+@if (!Model.Any())
+{
+    <p>Henüz görev yok. Hadi bir tane ekleyelim! ✍️</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Başlık</th>
+                <th>Oluşturulma</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@item.CreatedAt.ToLocalTime()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

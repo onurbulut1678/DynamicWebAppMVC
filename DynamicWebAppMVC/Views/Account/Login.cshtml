@@ -1,0 +1,38 @@
+﻿@model DynamicWebAppMVC.Models.User
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+<h2>Giriş Yap</h2>
+
+@if (ViewBag.RegisterOk != null)
+{
+    <p style="color:green">@ViewBag.RegisterOk</p>
+}
+
+<form asp-action="Login" method="post">
+    <div>
+        <label asp-for="Username"></label><br />
+        <input asp-for="Username" />
+        <span class="text-danger" asp-validation-for="Username"></span>
+    </div>
+
+    <div style="margin-top:10px;">
+        <label asp-for="Password"></label><br />
+        <input asp-for="Password" type="password" />
+        <span class="text-danger" asp-validation-for="Password"></span>
+    </div>
+
+    <button type="submit" style="margin-top:10px;">Giriş Yap</button>
+
+    <div class="text-danger" style="margin-top:10px;">
+        @Html.ValidationSummary()
+    </div>
+</form>
+
+<p style="margin-top:10px;">
+    Hesabın yok mu? <a asp-action="Register">Kayıt Ol</a>
+</p>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,27 @@
+﻿@model DynamicWebAppMVC.Models.User
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+<h2>Kayıt Ol</h2>
+
+<form asp-action="Register" method="post">
+    <div>
+        <label asp-for="Username"></label><br />
+        <input asp-for="Username" />
+        <span class="text-danger" asp-validation-for="Username"></span>
+    </div>
+
+    <div style="margin-top:10px;">
+        <label asp-for="Password"></label><br />
+        <input asp-for="Password" type="password" />
+        <span class="text-danger" asp-validation-for="Password"></span>
+    </div>
+
+    <button type="submit" style="margin-top:10px;">Kayıt Ol</button>
+</form>
+
+<p style="margin-top:10px;">
+    Zaten hesabın var mı? <a asp-action="Login">Giriş Yap</a>
+</p>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
